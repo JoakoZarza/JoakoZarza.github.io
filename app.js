@@ -85,11 +85,24 @@ function openVideo(id, tile) {
   $("gallery").inert = true;
   load(VIDEOS.findIndex(v => v.id === id));
   playPreviews();
+  showArrow(2000);
   $("back").focus({ preventScroll: true });
+  // un paso en el historial: así "atrás" vuelve a la galería en vez de salir de la web
+  if (!history.state?.video) history.pushState({ video: true }, "");
 }
 
+// cerrar desde la web también consume ese paso del historial
+function dismiss() {
+  if (current < 0) return;
+  closeVideo();
+  if (history.state?.video) history.back();
+}
+addEventListener("popstate", closeVideo);
+
 function closeVideo() {
+  if (current < 0) return;
   const tile = tiles[current];
+  hideArrow();
   current = -1;
   player.pause();
   player.removeAttribute("src");
@@ -116,7 +129,26 @@ function setMuted(muted) {
   $("sound").setAttribute("aria-label", muted ? "Activar sonido" : "Silenciar");
 }
 
-$("back").onclick = closeVideo;
+$("back").onclick = dismiss;
+
+// flecha sobre el video: se ve 2 segundos, vuelve con el cursor y se va apenas sale
+const arrow = $("goback");
+let arrowTimer;
+function showArrow(ms) {
+  clearTimeout(arrowTimer);
+  arrow.classList.remove("now");
+  arrow.classList.add("show");
+  if (ms) arrowTimer = setTimeout(() => arrow.classList.remove("show"), ms);
+}
+function hideArrow() {
+  clearTimeout(arrowTimer);
+  arrow.classList.add("now");
+  arrow.classList.remove("show");
+}
+viewer.onpointermove = e => { if (e.pointerType === "mouse") showArrow(); };
+viewer.onpointerleave = e => { if (e.pointerType === "mouse") hideArrow(); };
+arrow.onpointerdown = arrow.onpointerup = e => e.stopPropagation();
+arrow.onclick = dismiss;
 $("prev").onclick = () => step(-1);
 $("next").onclick = () => step(1);
 $("sound").onclick = () => setMuted(!player.muted);
@@ -127,12 +159,15 @@ $("seek").oninput = e => {
 };
 addEventListener("keydown", e => {
   if (current < 0 || e.target.matches("input")) return;
-  if (e.key === "Escape") closeVideo();
+  if (e.key === "Escape") dismiss();
   if (e.key === "ArrowRight") step(1);
   if (e.key === "ArrowLeft") step(-1);
 });
 let startX = null;
-viewer.onpointerdown = e => { startX = e.clientX; };
+viewer.onpointerdown = e => {
+  startX = e.clientX;
+  if (e.pointerType !== "mouse") showArrow(2000);
+};
 viewer.onpointerup = e => {
   if (startX !== null && Math.abs(e.clientX - startX) > 45) step(e.clientX < startX ? 1 : -1);
   else if (startX !== null) player.paused ? quiet(player.play()) : player.pause();
