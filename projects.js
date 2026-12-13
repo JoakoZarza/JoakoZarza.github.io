@@ -1,1 +1,62 @@
-window.PROJECTS = [];
+window.PROJECTS = [
+  {
+    "id": "juntadita", "section": "apps", "title": "Juntadita", "tall": true,
+    "problem": "Después del asado o del partido, alguien tiene que hacer las cuentas de quién puso plata y quién debe.",
+    "did": "Una app para el celular: se anotan los gastos, calcula quién le paga a quién y arma el mensaje para el grupo.",
+    "result": "Terminada. No pide cuenta ni contraseña y funciona sin internet.",
+    "shots": ["/media/p/juntadita-1.webp", "/media/p/juntadita-2.webp"],
+    "link": "https://juntadita-olive.vercel.app"
+  },
+  {
+    "id": "porDondeEmpiezo", "section": "apps", "title": "Por Dónde Empiezo", "tall": true,
+    "problem": "La casa está desordenada y mirar todo junto abruma tanto que no se arranca.",
+    "did": "Una app que pregunta qué querés ordenar y cuánto tiempo tenés, y te muestra un paso a la vez.",
+    "result": "Publicada y lista para usar desde el celular.",
+    "shots": ["/media/p/porDondeEmpiezo-2.webp", "/media/p/porDondeEmpiezo-1.webp"],
+    "link": "https://por-donde-empiezo.vercel.app"
+  },
+  {
+    "id": "calcu3d", "section": "3d", "title": "Calcu 3D",
+    "problem": "Ponerle precio a una impresión 3D a ojo termina en trabajos mal cobrados.",
+    "did": "Una calculadora que abre el archivo de la pieza, la muestra y suma material, tiempo y margen.",
+    "result": "Publicada. Entrega el presupuesto en PDF o como mensaje de WhatsApp.",
+    "shots": ["/media/p/calcu3d-1.webp"],
+    "link": "https://3dises.github.io/Calcu3D/"
+  },
+  {
+    "id": "lab3d", "section": "3d", "title": "Lab3D",
+    "problem": "Con varias impresoras trabajando, cuesta saber qué está haciendo cada una.",
+    "did": "Un sistema para manejar un laboratorio de impresión 3D, con la información compartida entre computadoras.",
+    "result": "En desarrollo.",
+    "shots": []
+  },
+  {
+    "id": "echoes", "section": "juegos", "title": "Echoes of Death", "tall": true,
+    "problem": "Quería aprender a armar un juego de supervivencia que se ponga más difícil con el tiempo.",
+    "did": "Un prototipo para celular en Godot: un mapa sin bordes, enemigos que llegan en grupo y mejoras al subir de nivel.",
+    "result": "Sin terminar, pero ya se puede jugar una partida.",
+    "shots": ["/media/p/echoes-1.webp", "/media/p/echoes-2.webp", "/media/p/echoes-3.webp"]
+  },
+  {
+    "id": "encuadre", "section": "como", "title": "Encuadre",
+    "problem": "Pedirle un plano de cámara a una IA de video con palabras sueltas da cualquier cosa.",
+    "did": "Una página donde se elige lente, ángulo y luz, se ve cómo quedaría y arma el pedido escrito.",
+    "result": "Publicada y gratis de usar.",
+    "shots": ["/media/p/encuadre-1.webp"],
+    "link": "https://joakozarza.github.io/encuadre/"
+  },
+  {
+    "id": "estudioClips", "section": "como", "title": "Estudio Clips",
+    "problem": "Repetir a mano el mismo estilo de edición en cada video lleva horas.",
+    "did": "Mi propio editor, donde los estilos ya están armados y se ajustan sobre una línea de tiempo.",
+    "result": "Lo uso en mi computadora para mis videos.",
+    "shots": []
+  },
+  {
+    "id": "recortes", "section": "como", "title": "Recortes",
+    "problem": "Para sacar un minuto de un directo de varias horas había que bajar el video entero.",
+    "did": "Un programa que descarga solamente el tramo marcado.",
+    "result": "Funcionando en mi computadora.",
+    "shots": []
+  }
+];
