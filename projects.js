@@ -1,5 +1,12 @@
 window.PROJECTS = [
   {
+    "id": "locatio", "section": "apps", "title": "Locatio",
+    "problem": "En una inmobiliaria chica, los alquileres se siguen en planillas: quién pagó, quién debe y cuándo toca aumentar.",
+    "did": "Un sistema con los contratos, las cuotas, la mora y las liquidaciones a propietarios, más un portal donde el inquilino ve lo que debe.",
+    "result": "Listo para probar con una inmobiliaria. Las capturas usan datos de ejemplo.",
+    "shots": ["/media/p/locatio-1.webp"]
+  },
+  {
     "id": "juntadita", "section": "apps", "title": "Juntadita", "tall": true,
     "problem": "Después del asado o del partido, alguien tiene que hacer las cuentas de quién puso plata y quién debe.",
     "did": "Una app para el celular: se anotan los gastos, calcula quién le paga a quién y arma el mensaje para el grupo.",
