@@ -4,19 +4,12 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const quiet = p => p?.catch(() => {});
 let current = -1;
 
-/* ---------- tema ---------- */
-function setTheme(name) {
-  document.documentElement.dataset.theme = name;
-  try { localStorage.setItem("tema", name); } catch {}
-}
-$("theme").onclick = () => setTheme(document.documentElement.dataset.theme === "claro" ? "ultravioleta" : "claro");
-
 /* ---------- galería ---------- */
 const tiles = VIDEOS.map((v, i) => {
   const b = document.createElement("button");
   b.className = "tile" + (v.wide ? " wide" : "") + (i === 0 ? " hero" : "");
   b.dataset.id = v.id;
-  b.innerHTML = `<video muted loop playsinline preload="none" poster="media/${v.id}.jpg" src="media/${v.id}-preview.mp4" aria-hidden="true"></video><span></span>`;
+  b.innerHTML = `<video muted loop playsinline preload="none" poster="/media/${v.id}.jpg" src="/media/${v.id}-preview.mp4" aria-hidden="true"></video><span></span>`;
   b.querySelector("span").textContent = v.title;
   b.onclick = () => openVideo(v.id, b);
   $("grid").appendChild(b);
@@ -60,12 +53,12 @@ function load(index) {
   $("title").textContent = v.title;
   $("desc").textContent = v.desc;
   $("fail").hidden = true;
-  $("strip").style.backgroundImage = `url(media/${v.id}-tira.jpg)`;
+  $("strip").style.backgroundImage = `url(/media/${v.id}-tira.jpg)`;
   $("head").style.left = "0%";
   $("seek").value = 0;
   body.classList.toggle("land", v.wide);
-  player.poster = `media/${v.id}.jpg`;
-  player.src = `media/${v.id}.mp4`;
+  player.poster = `/media/${v.id}.jpg`;
+  player.src = `/media/${v.id}.mp4`;
   // si el navegador no deja arrancar con sonido, arranca silenciado
   player.play().catch(err => {
     if (err.name !== "NotAllowedError") return;
