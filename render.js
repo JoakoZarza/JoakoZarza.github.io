@@ -29,7 +29,7 @@ function renderProjects(section, container) {
       add(text, "p", value);
     });
     if (p.link) {
-      const link = add(text, "a", "Probar", "ghost");
+      const link = add(text, "a", p.cta || "Probar", "ghost");
       link.href = p.link;
       link.target = "_blank";
       link.rel = "noopener";

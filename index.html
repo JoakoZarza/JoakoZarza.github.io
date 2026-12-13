@@ -1,24 +1,36 @@
 <!doctype html>
 <html lang="es-AR" data-theme="ultravioleta">
 <head>
+<!-- Hola. Este sitio lo hice con inteligencia artificial, de punta a punta: no sé con precisión qué dice cada línea. Si programás de verdad, no busco competir con vos ni pasar por uno: admiro a quien sabe cosas que yo no sé. La curiosidad es una virtud y la IA una herramienta más, no un atajo para dejar de aprender. Sigo con ganas de aprender oficios nuevos y hacer amigos en el camino. Gracias por mirar el código. -->
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Joaquin Zarza · Videos, apps y 3D</title>
+<title>Joaquin Zarza · Videos, apps, web, diseño y 3D</title>
 <meta name="description" content="Tenés una idea o un problema. Yo lo hago andar.">
-<meta property="og:title" content="Joaquin Zarza · Videos, apps y 3D">
+<meta property="og:title" content="Joaquin Zarza · Videos, apps, web, diseño y 3D">
 <meta property="og:description" content="Tenés una idea o un problema. Yo lo hago andar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236d2cff'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23c8ff3d'/%3E%3C/svg%3E">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/home.css">
 <script>try{const t=localStorage.getItem("tema");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script>(()=>{const h=location.hash;if(["#trabajos","#antes-despues","#viral"].includes(h))location.replace("/videos/"+h);else if(h==="#contacto")location.replace("/sobre-mi/")})()</script>
 </head>
 <body>
+<div id="intro" aria-hidden="true">
+  <svg id="shapes"><g class="half up"><rect/></g><g class="half down"><rect/></g><g class="half up"><path/></g><g class="half down"><path/></g></svg>
+  <p id="logo">JOAKO ZARZA</p>
+  <button id="skip" tabindex="-1">Saltar</button>
+</div>
+
 <header>
-  <a class="name" href="/">Joaquin Zarza</a>
-  <nav class="liquid">
+  <a class="name" href="/"><svg class="marca" viewBox="30 30 196 196" aria-hidden="true"><path class="up" d="M36 40H172A48 48 0 0 1 220 88L164 130.5L129 84.5L129.6 84H36Z"/><path class="down" d="M220 216H84A48 48 0 0 1 36 168L92 125.5L127 171.5L126.4 172H220Z"/></svg><span>Joaquin Zarza</span></a>
+  <nav aria-label="Secciones">
     <a href="/videos/">Videos</a>
     <a href="/apps/">Apps</a>
+    <a href="/web/">Páginas web</a>
+    <a href="/diseno/">Diseño</a>
     <a href="/3d/">3D</a>
     <a href="/juegos/">Juegos</a>
     <a href="/como-trabajo/">Cómo trabajo</a>
@@ -31,38 +43,78 @@
 </header>
 
 <main>
-<section class="home">
-  <h1>Tenés una idea<br>o un problema.<br>Yo lo hago <span class="acc">andar.</span></h1>
-  <p>Soy Joaquín. Hago videos, apps y herramientas 3D para negocios que necesitan resolver algo.</p>
-  <a class="cta" href="https://wa.me/5493764676974" target="_blank" rel="noopener">Contame qué necesitás</a>
-  <div class="feats">
-    <a class="feat" href="/videos/#viral"><video data-auto muted loop playsinline preload="none" poster="/media/jamon.jpg" src="/media/jamon-preview.mp4" aria-hidden="true"></video><span><small>Video</small>Un clip con 1.3M de vistas</span></a>
-    <a class="feat" href="/videos/"><video data-auto muted loop playsinline preload="none" poster="/media/cafe.jpg" src="/media/cafe-preview.mp4" aria-hidden="true"></video><span><small>Video</small>Reel para Café Martínez</span></a>
-    <a class="feat" href="/apps/#locatio"><img src="/media/p/locatio-2.webp" alt="" loading="lazy" onerror="this.remove()"><span><small>App</small>Locatio: alquileres en orden</span></a>
-    <a class="feat" href="/3d/#calcu3d"><img src="/media/p/calcu3d-1.webp" alt="" loading="lazy" onerror="this.remove()"><span><small>Herramienta 3D</small>Calcu 3D: cuánto cobrar una impresión</span></a>
+<section id="obra">
+  <div class="stick" id="stick">
+    <div class="ring" id="ring"></div>
+    <div class="claim">
+      <h1>Tenés una idea<br>o un problema.<br>Yo lo hago <span class="acc">andar.</span></h1>
+    </div>
+    <p class="hint">Mové el mouse o arrastrá. Bajá para seguir.</p>
   </div>
 </section>
-<section class="doors">
-  <h2>Qué podés <span class="acc">ver.</span></h2>
-  <ul>
-    <li><a href="/videos/"><b>Videos</b><span>Reels y clips listos para publicar.</span></a></li>
-    <li><a href="/apps/"><b>Apps</b><span>Para ordenar un negocio o el día a día.</span></a></li>
-    <li><a href="/3d/"><b>3D</b><span>Herramientas para imprimir en 3D.</span></a></li>
-    <li><a href="/juegos/"><b>Juegos</b><span>Ideas que se pueden jugar.</span></a></li>
-    <li><a href="/como-trabajo/"><b>Cómo trabajo</b><span>La inteligencia artificial como herramienta.</span></a></li>
-    <li><a href="/sobre-mi/"><b>Sobre mí</b><span>Quién soy y cómo contactarme.</span></a></li>
-  </ul>
+
+<section id="servicios">
+  <div class="canvas" id="canvas">
+    <div class="chrome"><i></i><i></i><i></i><span class="url" data-type>tu-negocio.com.ar</span><button id="replay">Repetir</button></div>
+    <div class="page">
+      <h2><span data-type>Lo que puedo </span><span class="acc" data-type>armarte.</span></h2>
+      <div class="bgrid">
+        <a class="blk" href="/web/"><h3 data-type>Páginas web</h3><p data-type>Para que tu negocio tenga su lugar propio.</p></a>
+        <a class="blk" href="/apps/"><h3 data-type>Apps y sistemas</h3><p data-type>Para ordenar lo que hoy va en planillas o chats.</p></a>
+        <a class="blk" href="/videos/"><h3 data-type>Videos</h3><p data-type>Reels, clips y animación con texto.</p><div class="scrub"><i></i></div></a>
+        <a class="blk" href="/diseno/"><h3 data-type>Diseño gráfico</h3><p data-type>Miniaturas, flyers e imágenes para redes.</p></a>
+        <a class="blk" href="/3d/"><h3 data-type>3D</h3><p data-type>Modelos y herramientas para impresión.</p><i class="cube"></i></a>
+      </div>
+      <a class="send" href="https://wa.me/5493764676974" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+    </div>
+  </div>
 </section>
-<section class="ask">
-  <h2>¿Lo tuyo no está acá?</h2>
-  <p>Contame igual. Si no lo puedo hacer, te lo digo.</p>
-  <a class="cta" href="https://wa.me/5493764676974" target="_blank" rel="noopener">Escribime por WhatsApp</a>
+
+<section id="yo">
+  <div class="tcg-col">
+    <div class="tcg-wrap" id="wrap">
+      <div class="tcg-tilt">
+        <div class="tcg" id="tcg">
+          <div class="tside front">
+            <div class="face">
+              <div class="bg"><i class="sh"></i><i class="hl"></i><i class="ink"></i><i class="shine"></i><i class="logos"></i><i class="logos holo"></i><i class="spec"></i></div>
+              <div class="person"><img src="/media/yo.webp" alt="Joaquin Zarza sacándose una foto en el espejo"><i class="lit"></i><i class="lit r"></i><i class="grain"></i><i class="tint"></i></div>
+              <div class="brandline"><svg class="marca" viewBox="30 30 196 196" aria-hidden="true"><path class="up" d="M36 40H172A48 48 0 0 1 220 88L164 130.5L129 84.5L129.6 84H36Z"/><path class="down" d="M220 216H84A48 48 0 0 1 36 168L92 125.5L127 171.5L126.4 172H220Z"/></svg><b>01/01</b></div>
+              <div class="plate"><strong>Joaquin Zarza</strong><span>Diseñador industrial · Generalista en IA<em>@joakozarza</em></span></div>
+            </div>
+          </div>
+          <div class="tside back" inert>
+            <div class="face">
+              <div class="bg"><i class="sh"></i><i class="hl"></i><i class="ink"></i><i class="shine"></i><i class="logos"></i><i class="logos holo"></i><i class="spec"></i></div>
+              <h3>Cómo <b>trabajo</b></h3>
+              <dl>
+                <div><dt>Trabajo con</dt><dd>Negocios, emprendedores, community managers y estudiantes.</dd></div>
+                <div><dt>Mi herramienta</dt><dd>La inteligencia artificial. Las decisiones y la revisión son mías.</dd></div>
+                <div><dt>Cuando algo me frena</dt><dd>Me armo la herramienta.</dd></div>
+                <div><dt>También</dt><dd>Presentaciones de tesis y sumarme a un equipo.</dd></div>
+              </dl>
+              <div class="contact"><span>joakozarza.com.ar</span><span>WhatsApp 3764 676974</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button id="flip" aria-pressed="false">Dar vuelta la tarjeta</button>
+  </div>
+  <div class="about">
+    <h2>Soy <span class="acc">Joaquín.</span></h2>
+    <p>Hago videos, apps y herramientas 3D. Trabajo con negocios, emprendedores, community managers y estudiantes que tienen una idea o un problema y poco tiempo.</p>
+    <p>La inteligencia artificial es mi herramienta. Las decisiones y la revisión son mías.</p>
+    <p>También puedo sumarme a un equipo.</p>
+    <a class="cta" href="https://wa.me/5493764676974" target="_blank" rel="noopener">Contame qué necesitás</a>
+    <p><a href="/sobre-mi/">Más sobre mí</a></p>
+  </div>
 </section>
 </main>
-
 <footer>Joaquin Zarza. <a href="https://wa.me/5493764676974" target="_blank" rel="noopener">WhatsApp</a></footer>
 
 <script src="/common.js"></script>
 <script src="/glass.js"></script>
+<script src="/home.js"></script>
 </body>
 </html>

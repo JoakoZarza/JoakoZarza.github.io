@@ -4,7 +4,8 @@ window.PROJECTS = [
     "problem": "En una inmobiliaria chica, los alquileres se siguen en planillas: quién pagó, quién debe y cuándo toca aumentar.",
     "did": "Un sistema con los contratos, las cuotas, la mora y las liquidaciones a propietarios, más un portal donde el inquilino ve lo que debe.",
     "result": "Listo para probar con una inmobiliaria. Las capturas usan datos de ejemplo.",
-    "shots": ["/media/p/locatio-1.webp"]
+    "shots": ["/media/p/locatio-1.webp"],
+    "link": "https://locatio-gray.vercel.app", "cta": "Ver el acceso"
   },
   {
     "id": "juntadita", "section": "apps", "title": "Juntadita", "tall": true,

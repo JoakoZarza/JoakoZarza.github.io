@@ -7,6 +7,7 @@
   --bg:#0e0920;--brand:#6d2cff;--accent:#c8ff3d;
   --ink:#f6f3ff;--mute:#b6abd6;--line:#ffffff1f;--surface:#1a1234;
   --on-accent:#14091f;--hi:#c8ff3d;
+  --lime:#c8ff3d;--pink:#ff6fae;--sky:#5fe6ff;--edge:#f6f3ff;
   --spring:cubic-bezier(.2,1.25,.3,1);--out:cubic-bezier(.2,.85,.15,1);
   --r-s:8px;--r-m:18px;
   color-scheme:dark;
@@ -14,9 +15,24 @@
 :root[data-theme=claro]{
   --bg:#efebf7;--brand:#5a1fe0;--accent:#c2f52a;
   --ink:#1c1033;--mute:#52457a;--line:#1c10332b;--surface:#e2daf3;
-  --hi:#5a1fe0;
+  --hi:#5a1fe0;--edge:#1c1033;
   color-scheme:light;
 }
+:root[data-theme=plano]{
+  /* estilo de plano técnico: fondo cuadriculado, líneas blancas, un solo color plano */
+  --bg:#0a2f63;--brand:#1c5fb8;--accent:#ffd400;
+  --ink:#eaf2ff;--mute:#8fb8ec;--line:#ffffff40;--surface:#0d3c7d;
+  --hi:#ffd400;--edge:#eaf2ff;
+  --lime:#eaf2ff;--pink:#eaf2ff;--sky:#eaf2ff;
+  color-scheme:dark;
+}
+[data-theme=plano] body{background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px),linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px}
+/* todo plano: sin brillos, sombras ni vidrio; las fotos quedan como calco azul */
+[data-theme=plano] *{box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background-image:none!important;border-radius:2px!important}
+[data-theme=plano] body{background-image:linear-gradient(#ffffff26 1px,transparent 1px),linear-gradient(90deg,#ffffff26 1px,transparent 1px),linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px)!important}
+[data-theme=plano] img,[data-theme=plano] video{filter:grayscale(1) contrast(1.15) brightness(.85) sepia(1) hue-rotate(179deg) saturate(5)}
+[data-theme=plano] .bg,[data-theme=plano] .tint,[data-theme=plano] .lit,[data-theme=plano] .grain,[data-theme=plano] .spec,[data-theme=plano] .shine,[data-theme=plano] .hl,[data-theme=plano] .sh{display:none!important}
+
 
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -32,23 +48,25 @@ section>div h2{font-size:clamp(46px,6vw,84px)}
 h1 .acc,h2 .acc{font-size:.86em}
 section.top>h1,.home h1,#contacto h1{font-family:Display,"Arial Narrow",sans-serif}
 
-header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:26px;max-width:1220px;margin:0 auto;padding:18px 24px;z-index:5}
-.name{font-weight:700;text-decoration:none;margin-right:auto}
-nav{display:flex;gap:24px}
-nav a{text-decoration:none;color:var(--mute);font-size:15px}
-nav a:hover,nav a[aria-current]{color:var(--ink)}
-nav a[aria-current]{font-weight:700}
-.liquid:is(nav){background:none;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.marca{width:22px;height:22px;flex:none;fill:var(--ink)}.marca .down{fill:var(--hi)}
+/* barra flotante: el vidrio va en ::before para que el menú del celular pueda quedar fijo abajo */
+header{position:fixed;top:12px;left:12px;right:12px;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border-radius:40px;white-space:nowrap;z-index:20}
+header::before,nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(12px) saturate(1.8);-webkit-backdrop-filter:blur(12px) saturate(1.8);box-shadow:inset 1.5px 1px 1px #ff6fae80,inset -1.5px -1px 1px #5fe6ff80,0 12px 34px #0004}
+nav::before{display:none}
+.name{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;margin-right:8px}
+nav{display:flex;gap:2px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 11px;border-radius:30px;transition:background .3s var(--out),color .3s}
+nav a:hover{color:var(--ink);background:#8a6cff33}
+nav a[aria-current]{background:var(--brand);color:#fff;font-weight:700}
 .icon{width:38px;height:38px;display:grid;place-items:center}
 .icon svg{width:22px;height:22px}
-
 .cta{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;text-decoration:none;padding:14px 26px;border-radius:40px;transition:transform .45s var(--spring)}
 .cta:hover{transform:scale(1.05)}
 .cta:active{transform:scale(.96);transition-duration:.1s}
 .cta.small{padding:8px 18px;font-size:15px}
 
 /* ---------- celular ---------- */
-#trabajos{display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;gap:20px;max-width:1220px;margin:0 auto;padding:84px 24px 70px;min-height:max(100svh,820px)}
+#trabajos{overflow-x:clip;display:grid;grid-template-columns:1fr 340px 1fr;align-items:center;gap:20px;max-width:1220px;margin:0 auto;padding:84px 24px 70px;min-height:max(100svh,820px)}
 .side{position:relative;z-index:2;transition:opacity .35s,transform .7s var(--spring)}
 .intro p{color:var(--mute);margin:20px 0 28px;max-width:330px}
 .detail{justify-self:end;width:250px;border-top:2px solid var(--brand);padding-top:16px}
@@ -209,22 +227,41 @@ footer a{margin-left:12px}
 .lost{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px;max-width:720px;margin:0 auto;padding:24px}
 .lost h1{font-size:clamp(60px,12vw,130px)}
 
+/* ---------- puntero: lava en vidrio líquido (solo con mouse) ---------- */
+.has-lava,.has-lava *{cursor:none!important}
+.bubble,.drop{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle at 32% 26%,#ffffffcc 0 6%,#ffffff00 22%),#ffffff0a;
+  box-shadow:inset 1.5px 1px 2px #ff4fa0cc,inset -1.5px -1px 2px #3fd8ffcc,inset 0 0 8px #ffffff40,0 4px 14px #0005;
+  animation:lava 2.6s ease-in-out infinite}
+.bubble{z-index:31;width:29px;height:29px;margin:-14.5px 0 0 -14.5px;opacity:0;backdrop-filter:blur(1px) saturate(2) brightness(1.12);-webkit-backdrop-filter:blur(1px) saturate(2) brightness(1.12);
+  transition:width .35s var(--spring),height .35s var(--spring),margin .35s var(--spring),opacity .2s,background .25s}
+.bubble.on{opacity:1}.bubble.big-on{width:46px;height:46px;margin:-23px 0 0 -23px}.bubble.down{width:23px;height:23px;margin:-11.5px 0 0 -11.5px}
+/* sobre la barra la burbuja se funde con el botón y no tapa nada */
+.bubble.merged{animation:none;border-radius:30px;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#ffffff1f;box-shadow:inset 1px 1px 1px #ff4fa066,inset -1px -1px 1px #3fd8ff66;transition:width .3s var(--spring),height .3s var(--spring),margin .3s var(--spring),background .25s}
+@keyframes lava{0%,100%{border-radius:63% 37% 54% 46%/55% 48% 52% 45%}20%{border-radius:40% 60% 68% 32%/38% 62% 38% 62%}40%{border-radius:55% 45% 33% 67%/64% 33% 67% 36%}60%{border-radius:34% 66% 52% 48%/44% 58% 42% 56%}80%{border-radius:62% 38% 45% 55%/34% 45% 55% 66%}}
+.drop{z-index:30}
+
+/* ---------- páginas sin trabajos todavía ---------- */
+.doors li>div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.doors{padding-top:20px}
+
 @media(max-height:800px) and (min-width:901px){.stage{zoom:.86}}
-@media(max-width:900px){
-  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;gap:2px;padding:6px;border-radius:30px;overflow-x:auto;scrollbar-width:none}
-  .liquid:is(nav){background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:inset 1.5px 1px 1px #ff6fae80,inset -1.5px -1px 1px #5fe6ff80,0 10px 30px #0004;backdrop-filter:blur(14px) saturate(1.8)!important;-webkit-backdrop-filter:blur(14px) saturate(1.8)!important}
+@media(max-width:1100px){
+  header{gap:8px}
+  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;padding:6px;border-radius:30px;overflow-x:auto;scrollbar-width:none}
+  nav::before{display:block}
   nav a{flex:1 0 auto;padding:10px 13px;border-radius:22px;text-align:center}
-  nav a[aria-current]{background:var(--brand);color:#fff}
-  body.playing nav{display:none}
-  .name{margin-right:auto}
   footer{padding-bottom:100px}
+}
+@media(max-width:380px){.name span{display:none}}
+@media(max-width:900px){
+  body.playing nav{display:none}
   .home,.top{padding-top:96px}
   .feats{grid-template-columns:1fr 1fr;gap:12px;margin-top:50px;padding-bottom:34px}
   .card{grid-template-columns:minmax(0,1fr);gap:18px;padding:14px}
   .shots.tall{height:440px}
   .cards{padding:0 14px}
   #contacto{padding-top:96px}
-  header{gap:12px;padding:14px 16px}
   #trabajos{grid-template-columns:minmax(0,1fr);justify-items:center;padding:76px 16px 50px;gap:34px;min-height:0}
   .stage{order:-1;width:100%;min-height:622px;justify-content:center}
   .dock{width:100%;bottom:-18px}
@@ -247,3 +284,34 @@ footer a{margin-left:12px}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation:none!important}
 }
+
+/* ---------- easter egg: modo plano (5 toques al logo) ---------- */
+/* una capa aparte, con las medidas reales en milímetros: no toca ninguna otra regla de la página */
+#blueprint{position:fixed;inset:0;z-index:999}
+#blueprint b{position:absolute;border:1px solid #0090ff;background:#0090ff14;box-sizing:border-box}
+#blueprint span{position:absolute;left:2px;top:-15px;font:11px/1 "Courier New",monospace;color:#e0006b;white-space:nowrap}
+#blueprint i{position:fixed;left:50%;top:10px;translate:-50% 0;font:12px/1 "Courier New",monospace;color:#e0006b;font-style:normal;background:#fff;padding:4px 10px;border-radius:4px;white-space:nowrap}
+
+/* ---------- easter egg: la Z del pie se arma arrastrando ---------- */
+footer{position:relative}
+#armz{position:relative;width:160px;height:76px;margin:16px auto 30px;touch-action:none}
+#armz svg{position:absolute;width:54px;height:54px;cursor:grab;touch-action:none}
+#armz svg:active{cursor:grabbing}
+#armz .pu{fill:#fff;filter:drop-shadow(0 0 4px #0006)}
+#armz .pd{fill:var(--lime)}
+#armz.pull svg{filter:drop-shadow(0 0 8px var(--lime))}
+#armz.done{filter:drop-shadow(0 0 14px var(--brand))}
+
+/* ---------- easter egg: el minijuego al armar el logo ---------- */
+dialog#zgame{position:fixed;inset:0;margin:auto;border:none;border-radius:16px;padding:22px 24px;max-width:min(360px,86vw);max-height:min(500px,86vh);height:fit-content;background:var(--surface);color:var(--ink);box-shadow:0 30px 60px #0008}
+dialog#zgame::backdrop{background:#05010fb0;backdrop-filter:blur(4px)}
+dialog#zgame .win{font-weight:800;margin-bottom:6px}
+dialog#zgame .how{font-size:13px;color:var(--mute);margin-bottom:4px}
+dialog#zgame #zfield{position:relative;height:220px;margin:12px 0;border:2px dashed var(--edge);border-radius:12px;overflow:hidden;font:800 13px Display,sans-serif}
+dialog#zgame #zfield>span{position:absolute;top:8px;z-index:2;background:#0007;color:#fff;padding:2px 8px;border-radius:20px}
+dialog#zgame #zscore{left:8px}
+dialog#zgame #ztime{right:8px}
+dialog#zgame #zfield i{position:absolute;top:-22px;width:22px;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%);cursor:pointer;animation:zfall linear forwards}
+@keyframes zfall{to{top:210px}}
+dialog#zgame #zfield p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 14px}
+dialog#zgame #zstart{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#0006}
