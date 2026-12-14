@@ -39,6 +39,14 @@ window.PROJECTS = [
     "shots": ["/media/p/lab3d-1.webp"]
   },
   {
+    "id": "hollspizzas", "section": "web", "title": "Holl's Pizzas",
+    "problem": "Una pizzería con delivery necesitaba una página para mostrar el producto y mandar a pedir.",
+    "did": "Un sitio de una sola página con el menú, los horarios y un botón directo a pedir.",
+    "result": "Publicada y en uso.",
+    "shots": ["/media/p/hollspizzas-1.webp"],
+    "link": "https://joakozarza.com.ar/holls-pizzas/"
+  },
+  {
     "id": "echoes", "section": "juegos", "title": "Echoes of Death", "tall": true,
     "problem": "Quería aprender a armar un juego de supervivencia que se ponga más difícil con el tiempo.",
     "did": "Un prototipo para celular en Godot: un mapa sin bordes, enemigos que llegan en grupo y mejoras al subir de nivel.",
