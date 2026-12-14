@@ -24,12 +24,12 @@ window.PROJECTS = [
     "link": "https://por-donde-empiezo.vercel.app"
   },
   {
-    "id": "calcu3d", "section": "3d", "title": "Calcu 3D",
+    "id": "calcu3d", "section": "3d", "title": "JZ3D",
     "problem": "Ponerle precio a una impresión 3D a ojo termina en trabajos mal cobrados.",
-    "did": "Una calculadora que abre el archivo de la pieza, la muestra y suma material, tiempo y margen.",
-    "result": "Publicada. Entrega el presupuesto en PDF o como mensaje de WhatsApp.",
+    "did": "Una calculadora que lee la placa laminada de Bambu Studio o Handy y calcula el precio según cliente frecuente, amigos y familia o al costo.",
+    "result": "Publicada y en uso.",
     "shots": ["/media/p/calcu3d-1.webp"],
-    "link": "https://3dises.github.io/Calcu3D/"
+    "link": "https://joakozarza.github.io/Calcu3D/"
   },
   {
     "id": "lab3d", "section": "3d", "title": "Lab3D",

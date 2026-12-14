@@ -87,7 +87,7 @@ else document.fonts.load("800 80px Display").finally(playIntro);
 
 /* 2. espiral: dos vueltas de tarjetas 4:5, cada una lleva a su sección */
 const works = [["cafe.jpg","Café Martínez","/videos/"],["p/locatio-2.webp","Locatio","/apps/#locatio"],["jamon.jpg","Clip viral","/videos/#viral"],
-  ["p/calcu3d-1.webp","Calcu 3D","/3d/#calcu3d"],["ara.jpg","Obra Ara Duette","/videos/"],["p/juntadita-1.webp","Juntadita","/apps/#juntadita"],["duramen.jpg","Duramen","/videos/"],
+  ["p/calcu3d-1.webp","JZ3D","/3d/#calcu3d"],["ara.jpg","Obra Ara Duette","/videos/"],["p/juntadita-1.webp","Juntadita","/apps/#juntadita"],["duramen.jpg","Duramen","/videos/"],
   ["p/echoes-1.webp","Echoes of Death","/juegos/#echoes"],["hernan.jpg","Video educativo","/videos/"],["p/porDondeEmpiezo-2.webp","Por Dónde Empiezo","/apps/#porDondeEmpiezo"],
   ["kaikyo.jpg","Kaikyo","/videos/"],["p/encuadre-1.webp","Encuadre","/como-trabajo/#encuadre"]];
 const cards = [...works, ...works].map(([src, name, href], i) => {
