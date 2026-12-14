@@ -246,35 +246,34 @@ footer a{margin-left:12px}
 .doors{padding-top:20px}
 
 @media(max-height:800px) and (min-width:901px){.stage{zoom:.86}}
-.menu{display:none;position:relative}
-.menu span{position:absolute;left:9px;right:9px;height:2px;border-radius:2px;background:currentColor;transition:translate .35s var(--spring),rotate .35s var(--spring),opacity .2s}
-.menu span:nth-child(1){top:14px}
-.menu span:nth-child(2){top:19px}
-.menu span:nth-child(3){top:24px}
-body.nav-open .menu span:nth-child(1){translate:0 5px;rotate:45deg}
-body.nav-open .menu span:nth-child(2){opacity:0}
-body.nav-open .menu span:nth-child(3){translate:0 -5px;rotate:-45deg}
+/* en desktop nav-sub/nav-tabs son solo agrupadores de datos: flex anidado con el mismo gap
+   que nav, para que se vean como una sola fila de pills (display:contents acá rompe el
+   cálculo de ancho de header, un bug de Chromium con contents anidado dentro de flex) */
+nav .nav-sub,nav .nav-tabs{display:flex;gap:2px}
+nav .nav-trigger{display:none}
+/* el svg sin tamaño propio renderiza a 300x150 por defecto: solo hace falta en mobile */
+nav .nav-tabs>a svg{display:none}
 @media(max-width:1100px){
   header{gap:8px}
-  .menu{display:grid}
   /* nav es hijo de header: sin esto, su z-index le gana a sus hermanos dentro del contexto de header y el pill desaparece */
   header>*{position:relative;z-index:1}
-  /* 8 secciones no entran en la pill: menú hamburguesa que abre un panel a pantalla completa */
-  nav{position:fixed;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:90px 28px 40px;overflow:hidden;
-    background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);
-    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s var(--out),visibility 0s .35s}
-  nav::before{display:none}
-  /* la Z de la marca, de fondo, para que el panel no sea una lista genérica */
-  nav::after{content:"";position:absolute;right:-12%;bottom:-8%;width:70vw;aspect-ratio:1;max-width:340px;opacity:.07;background:var(--ink);
-    -webkit-mask:url(/media/marca.svg) center/contain no-repeat;mask:url(/media/marca.svg) center/contain no-repeat;pointer-events:none}
-  body.nav-open{overflow:hidden}
-  body.nav-open nav{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .35s var(--out)}
-  nav a{position:relative;font-size:clamp(22px,6.4vw,30px);font-weight:800;font-family:Display,"Arial Narrow",sans-serif;text-transform:uppercase;
-    padding:15px 2px;border-radius:0;text-align:left;border-bottom:1px solid var(--line)}
-  nav a:last-child{border-bottom:0}
-  nav a:hover{background:none;color:var(--hi)}
-  nav a[aria-current]{background:none;color:var(--hi)}
-  nav a[aria-current]::after{content:"";position:absolute;right:4px;top:50%;translate:0 -50%;width:9px;height:9px;border-radius:50%;background:var(--hi)}
+  /* 8 secciones agrupadas en 4 tabs siempre visibles abajo: nada escondido detrás de un ícono sin texto */
+  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:19;display:flex;flex-direction:column-reverse;gap:6px;padding:6px;border-radius:22px}
+  nav::before{display:block}
+  nav .nav-sub,nav .nav-tabs{display:flex}
+  nav .nav-sub{display:none;flex-wrap:wrap;gap:6px;padding:4px 6px 10px}
+  nav .nav-sub.open{display:flex}
+  nav .nav-sub a{font-size:13px;padding:7px 12px;border-radius:30px;background:#8a6cff22}
+  nav .nav-tabs{gap:2px}
+  nav .nav-trigger{display:flex;flex:1;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+    padding:8px 2px 7px;border-radius:16px;color:var(--mute);background:none}
+  nav .nav-tabs>a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
+    padding:8px 2px 7px;border-radius:16px;text-decoration:none;color:var(--mute)}
+  nav .nav-trigger svg,nav .nav-tabs>a svg{display:block;width:18px;height:18px;fill:currentColor}
+  nav .nav-trigger[aria-expanded=true],nav .nav-tabs>a:hover{color:var(--ink);background:#8a6cff33}
+  nav .nav-trigger.here{color:var(--hi)}
+  nav .nav-tabs>a[aria-current]{color:#fff;background:var(--brand)}
+  nav .nav-sub a[aria-current]{background:var(--brand);color:#fff}
 }
 @media(max-width:380px){.name span{display:none}}
 @media(max-width:900px){

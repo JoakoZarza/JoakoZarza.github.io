@@ -8,19 +8,31 @@
   };
 
   const here = document.querySelector(`nav a[href="${location.pathname.replace(/index\.html$/, "")}"]`);
-  if (here) here.setAttribute("aria-current", "page");
+  if (here) {
+    here.setAttribute("aria-current", "page");
+    // si la página actual está adentro de un grupo (Media/Herramientas), marcamos esa tab para orientarse sin abrirla
+    const group = here.closest(".nav-sub")?.dataset.group;
+    if (group) document.querySelector(`.nav-trigger[data-group="${group}"]`)?.classList.add("here");
+  }
 
-  // menú hamburguesa del celular: abre/cierra el panel de secciones
-  const menu = document.getElementById("menu");
-  if (menu) {
-    const nav = document.getElementById("nav-sec");
-    const close = () => { document.body.classList.remove("nav-open"); menu.setAttribute("aria-expanded", "false"); };
-    menu.onclick = () => {
-      const open = document.body.classList.toggle("nav-open");
-      menu.setAttribute("aria-expanded", String(open));
-    };
-    nav.addEventListener("click", e => { if (e.target.tagName === "A") close(); });
-    addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  // tab bar del celular: "Media" y "Herramientas" despliegan sus sub-secciones, una a la vez
+  const nav = document.getElementById("nav-sec");
+  if (nav) {
+    const closeAll = () => nav.querySelectorAll(".nav-trigger").forEach(b => {
+      b.setAttribute("aria-expanded", "false");
+      nav.querySelector(`.nav-sub[data-group="${b.dataset.group}"]`)?.classList.remove("open");
+    });
+    nav.querySelectorAll(".nav-trigger").forEach(btn => {
+      const sub = nav.querySelector(`.nav-sub[data-group="${btn.dataset.group}"]`);
+      btn.onclick = () => {
+        const opening = btn.getAttribute("aria-expanded") !== "true";
+        closeAll();
+        if (opening) { btn.setAttribute("aria-expanded", "true"); sub.classList.add("open"); }
+      };
+    });
+    nav.addEventListener("click", e => { if (e.target.closest(".nav-sub a")) closeAll(); });
+    document.addEventListener("click", e => { if (!nav.contains(e.target)) closeAll(); });
+    addEventListener("keydown", e => { if (e.key === "Escape") closeAll(); });
   }
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
