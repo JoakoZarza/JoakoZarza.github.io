@@ -43,8 +43,7 @@ window.PROJECTS = [
     "problem": "Una pizzería con delivery necesitaba una página para mostrar el producto y mandar a pedir.",
     "did": "Un sitio de una sola página con el menú, los horarios y un botón directo a pedir.",
     "result": "Publicada y en uso.",
-    "shots": ["/media/p/hollspizzas-1.webp"],
-    "link": "https://joakozarza.com.ar/holls-pizzas/"
+    "shots": ["/media/p/hollspizzas-1.webp"]
   },
   {
     "id": "echoes", "section": "juegos", "title": "Echoes of Death", "tall": true,
