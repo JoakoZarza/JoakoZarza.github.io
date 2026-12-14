@@ -287,7 +287,7 @@ console.log(
       p.style.left = rand(0, 82) + "%";
       p.style.background = COLORS[Math.random() * COLORS.length | 0];
       p.style.animationDuration = rand(1.8, 3.2) + "s";
-      p.onclick = () => { score++; scoreEl.textContent = score; p.remove(); };
+      p.onpointerdown = e => { e.preventDefault(); score++; scoreEl.textContent = score; p.remove(); };
       p.addEventListener("animationend", () => p.remove());
     }
     let score = 0, left = 20;

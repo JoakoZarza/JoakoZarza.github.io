@@ -249,7 +249,8 @@ new IntersectionObserver(([e]) => cardInView = e.isIntersecting).observe($("yo")
   const sec = $("obra").getBoundingClientRect();
   if (sec.bottom > 0) {
     const p = -sec.top / (sec.height - innerHeight);
-    if (!calm && last === null) spin += .06;
+    // bamboleo acotado cuando nadie toca el anillo: no un acumulador infinito (eso lo hacía girar sin parar)
+    if (!calm && last === null) spin = Math.sin(t / 2600) * 24;
     ry += (spin + drag + p * 220 + mx * 40 - ry) * .08;
     rx += (-my * 12 - rx) * .08;
     $("ring").style.transform = `translateZ(${-radius}px) rotateX(${rx}deg) translateY(${(.5 - p) * (innerWidth < 800 ? 180 : 420) - (innerWidth < 800 ? 60 : 0)}px) rotateY(${ry}deg)`;

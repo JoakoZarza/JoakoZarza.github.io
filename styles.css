@@ -311,7 +311,8 @@ dialog#zgame #zfield{position:relative;height:220px;margin:12px 0;border:2px das
 dialog#zgame #zfield>span{position:absolute;top:8px;z-index:2;background:#0007;color:#fff;padding:2px 8px;border-radius:20px}
 dialog#zgame #zscore{left:8px}
 dialog#zgame #ztime{right:8px}
-dialog#zgame #zfield i{position:absolute;top:-22px;width:22px;height:22px;clip-path:polygon(50% 0,100% 100%,0 100%);cursor:pointer;animation:zfall linear forwards}
+dialog#zgame #zfield i{position:absolute;top:-44px;width:44px;height:44px;cursor:pointer;animation:zfall linear forwards}
+dialog#zgame #zfield i::before{content:"";position:absolute;inset:11px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
 @keyframes zfall{to{top:210px}}
 dialog#zgame #zfield p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 14px}
 dialog#zgame #zstart{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#0006}
