@@ -36,7 +36,7 @@ window.PROJECTS = [
     "problem": "Con varias impresoras trabajando, cuesta saber qué está haciendo cada una.",
     "did": "Un sistema para manejar un laboratorio de impresión 3D, con la información compartida entre computadoras.",
     "result": "En desarrollo.",
-    "shots": []
+    "shots": ["/media/p/lab3d-1.webp"]
   },
   {
     "id": "echoes", "section": "juegos", "title": "Echoes of Death", "tall": true,
