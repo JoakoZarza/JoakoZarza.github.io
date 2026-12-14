@@ -34,6 +34,7 @@ body:not(.entered) header{opacity:0}
 
 /* ---------- 3. los agentes arman la web ---------- */
 #servicios{padding:90px 16px;max-width:1120px;margin:0 auto}
+@media(max-width:800px){#obra{height:170vh}#servicios{padding:36px 16px}}
 .canvas{position:relative;border:2px solid var(--edge);border-radius:12px;background:color-mix(in srgb,var(--surface) 55%,var(--bg));box-shadow:10px 10px 0 var(--brand)}
 .chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid var(--edge);font-size:13px}
 .chrome i{width:12px;height:12px;border-radius:50%;background:var(--pink)}.chrome i:nth-child(2){background:var(--lime)}.chrome i:nth-child(3){background:var(--sky)}
@@ -75,7 +76,7 @@ body:not(.entered) header{opacity:0}
    la luz orbita fuera de la tarjeta (--a, --lx, --ly): la tarjeta solo reacciona */
 #yo{display:grid;grid-template-columns:auto 1fr;gap:70px;align-items:center;max-width:1000px;margin:0 auto;padding:110px 20px}
 .tcg-col{display:flex;flex-direction:column;align-items:center;gap:26px}
-.tcg-wrap{perspective:1100px;--a:40deg;--lx:.6;--ly:-.8;--px:0;--py:0;--m:.2;--rx:0deg;--ry:0deg}
+.tcg-wrap{perspective:1100px;touch-action:none;--a:40deg;--lx:.6;--ly:-.8;--px:0;--py:0;--m:.2;--rx:0deg;--ry:0deg}
 .tcg-tilt{transform:rotateX(var(--rx)) rotateY(var(--ry));transform-style:preserve-3d}
 .tcg{width:min(340px,86vw);aspect-ratio:5/7;position:relative;cursor:pointer;text-align:left;transform-style:preserve-3d;transition:transform .9s var(--spring)}
 .tside{position:absolute;inset:0;border-radius:18px;padding:15px;backface-visibility:hidden;color:#fff;overflow:hidden;
