@@ -2,7 +2,12 @@
 // Solo Chrome, Edge y Android aceptan un filtro SVG en backdrop-filter.
 // En iPhone y Firefox queda el vidrio de styles.css (.liquid), con el borde de color.
 (() => {
-  if (!navigator.userAgentData?.brands.some(b => b.brand === "Chromium")) return;
+  if (!navigator.userAgentData?.brands.some(b => b.brand === "Chromium")) {
+    // iPhone (todo navegador ahí corre sobre WebKit) y Firefox no aceptan el filtro SVG:
+    // marcamos el html para reforzar el vidrio de respaldo en vez de dejarlo plano
+    document.documentElement.classList.add("no-liquid-filter");
+    return;
+  }
   const NS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(NS, "svg");
   svg.setAttribute("width", "0");

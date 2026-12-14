@@ -129,6 +129,13 @@ body.land .goback{top:12px;left:46px}
   /* borde con aberración cromática: rojo de un lado, celeste del otro */
   box-shadow:inset 1.5px 1px 1px #ff6fae80,inset -1.5px -1px 1px #5fe6ff80,inset 0 1px 0 #ffffff80,0 10px 30px #0004;
 }
+/* iPhone (todo navegador ahí es WebKit) y Firefox no tienen el filtro SVG de glass.js:
+   sin esto se ve chato, reforzamos transparencia y aberración para que no parezca plano */
+.no-liquid-filter .liquid{
+  background:#ffffff0d;
+  backdrop-filter:blur(10px) saturate(2.2) brightness(1.1);-webkit-backdrop-filter:blur(10px) saturate(2.2) brightness(1.1);
+  box-shadow:inset 2px 2px 2px #ff4fa0b3,inset -2px -2px 2px #3fd8ffb3,inset 0 0 10px #ffffff33,0 10px 30px #0004;
+}
 
 .dock{position:absolute;bottom:-34px;left:50%;width:min(540px,calc(100vw - 24px));translate:-50% 0;display:flex;align-items:center;gap:6px;padding:10px;border-radius:34px;z-index:4;color:#fff;opacity:0;transform:translateY(30px) scale(.9);pointer-events:none;transition:transform .6s var(--spring),opacity .25s}
 body.playing .dock{opacity:1;transform:none;pointer-events:auto}
