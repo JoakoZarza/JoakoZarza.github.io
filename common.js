@@ -18,6 +18,11 @@
   // tab bar del celular: "Media" y "Herramientas" despliegan sus sub-secciones, una a la vez
   const nav = document.getElementById("nav-sec");
   if (nav) {
+    const tabs = nav.querySelector(".nav-tabs");
+    // el submenú se ancla justo arriba de la barra de tabs: medimos su alto real, no lo adivinamos
+    const setTabsH = () => root.style.setProperty("--tabsh", tabs.offsetHeight + "px");
+    setTabsH();
+    addEventListener("resize", setTabsH);
     const closeAll = () => nav.querySelectorAll(".nav-trigger").forEach(b => {
       b.setAttribute("aria-expanded", "false");
       nav.querySelector(`.nav-sub[data-group="${b.dataset.group}"]`)?.classList.remove("open");

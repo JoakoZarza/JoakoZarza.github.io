@@ -258,14 +258,15 @@ nav .nav-tabs>a svg{display:none}
   /* nav es hijo de header: sin esto, su z-index le gana a sus hermanos dentro del contexto de header y el pill desaparece */
   header>*{position:relative;z-index:1}
   /* 8 secciones agrupadas en 4 tabs siempre visibles abajo: nada escondido detrás de un ícono sin texto.
-     nav es solo un contenedor de layout (transparente); la píldora de los tabs y la burbuja del submenú
-     son dos elementos separados, cada uno con su propio vidrio, igual forma que el header de arriba */
-  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:19;display:flex;flex-direction:column-reverse;gap:10px;padding:0;border-radius:0;background:none}
-  nav::before{display:none}
-  nav .nav-sub,nav .nav-tabs{display:flex;border-radius:999px;
+     tabs y submenú quedan cada uno fijo por su cuenta (no un solo contenedor), así la barra de
+     tabs nunca se mueve, pase lo que pase con el submenú. nav sigue generando su caja normal:
+     display:contents le borra el landmark de navegación al lector de pantalla en algunos navegadores */
+  nav .nav-sub,nav .nav-tabs{position:fixed;left:10px;right:10px;border-radius:999px;
     background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(12px) saturate(1.8);-webkit-backdrop-filter:blur(12px) saturate(1.8);
     box-shadow:inset 1.5px 1px 1px #ff6fae80,inset -1.5px -1px 1px #5fe6ff80,0 12px 34px #0004}
-  nav .nav-sub{display:none;flex-wrap:wrap;gap:6px;padding:12px 16px}
+  nav .nav-tabs{bottom:10px;display:flex}
+  /* el submenú se ancla arriba de la barra de tabs: --tabsh lo mide common.js */
+  nav .nav-sub{bottom:calc(10px + var(--tabsh,64px) + 10px);display:none;flex-wrap:wrap;gap:6px;padding:12px 16px}
   nav .nav-sub.open{display:flex}
   nav .nav-sub a{font-size:13px;padding:7px 12px;border-radius:30px;background:#8a6cff22}
   nav .nav-tabs{gap:2px;padding:6px}
