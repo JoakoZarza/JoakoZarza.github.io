@@ -273,37 +273,80 @@ console.log(
       }
     },
     {
-      how: "Tocá el círculo apenas aparece, antes de que se esconda.",
+      how: "Arrastrá para mover la paleta y pegarle a la pelota.",
       run(field, onScore) {
-        let dot = null, hideTimer = null, showTimer = null;
-        function hide() { clearTimeout(hideTimer); dot?.remove(); dot = null; }
-        function show() {
-          dot = field.appendChild(document.createElement("i"));
-          dot.className = "zpiece zdot";
-          dot.style.left = rand(4, 76) + "%";
-          dot.style.top = rand(4, 76) + "%";
-          dot.style.background = COLORS[Math.random() * COLORS.length | 0];
-          dot.onpointerdown = e => { e.preventDefault(); onScore(); hide(); showTimer = setTimeout(show, rand(250, 650)); };
-          hideTimer = setTimeout(() => { hide(); showTimer = setTimeout(show, rand(250, 650)); }, 1000);
+        const W = field.clientWidth, H = field.clientHeight;
+        const PW = 56, PH = 10, BS = 12;
+        const paddle = field.appendChild(document.createElement("i")); paddle.className = "zpiece zpaddle";
+        paddle.style.width = PW + "px"; paddle.style.height = PH + "px"; paddle.style.top = (H - 18) + "px";
+        const ball = field.appendChild(document.createElement("i")); ball.className = "zpiece zball";
+        ball.style.width = ball.style.height = BS + "px";
+        let px = W / 2 - PW / 2, bx = W / 2 - BS / 2, by = 10, vx = rand(90, 150) * (Math.random() < .5 ? -1 : 1), vy = 130;
+        function onMove(e) { px = Math.min(W - PW, Math.max(0, e.clientX - field.getBoundingClientRect().left - PW / 2)); }
+        field.addEventListener("pointermove", onMove);
+        let raf = null, last = performance.now();
+        function step(now) {
+          const dt = Math.min(.05, (now - last) / 1000); last = now;
+          bx += vx * dt; by += vy * dt;
+          if (bx <= 0) { bx = 0; vx = Math.abs(vx); } else if (bx >= W - BS) { bx = W - BS; vx = -Math.abs(vx); }
+          if (by <= 0) { by = 0; vy = Math.abs(vy); }
+          if (by + BS >= H - 18 && by + BS <= H - 18 + PH && bx + BS >= px && bx <= px + PW && vy > 0) {
+            vy = -Math.abs(vy); vx += (bx + BS / 2 - (px + PW / 2)) * .6; onScore();
+          } else if (by > H) { bx = W / 2 - BS / 2; by = 10; vx = rand(90, 150) * (Math.random() < .5 ? -1 : 1); vy = 130; }
+          paddle.style.left = px + "px"; ball.style.left = bx + "px"; ball.style.top = by + "px";
+          raf = requestAnimationFrame(step);
         }
-        showTimer = setTimeout(show, 300);
-        return () => { clearTimeout(hideTimer); clearTimeout(showTimer); hide(); };
+        raf = requestAnimationFrame(step);
+        return () => { cancelAnimationFrame(raf); field.removeEventListener("pointermove", onMove); };
       }
     },
     {
-      how: "Tres carriles: tocá el bloque antes de que llegue abajo.",
+      how: "Tocá las flechas para comer y crecer sin chocarte.",
       run(field, onScore) {
-        const spawn = setInterval(() => {
-          const lane = Math.random() * 3 | 0;
-          const b = field.appendChild(document.createElement("i"));
-          b.className = "zpiece zlane";
-          b.style.left = (lane * 33.34 + 2) + "%";
-          b.style.background = COLORS[Math.random() * COLORS.length | 0];
-          b.style.animationDuration = rand(1.6, 2.6) + "s";
-          b.onpointerdown = e => { e.preventDefault(); onScore(); b.remove(); };
-          b.addEventListener("animationend", () => b.remove());
-        }, 650);
-        return () => clearInterval(spawn);
+        const CELL = 18, COLS = 12, ROWS = 9;
+        const offX = (field.clientWidth - COLS * CELL) / 2, offY = (field.clientHeight - ROWS * CELL) / 2;
+        let snake, dir, nextDir, food;
+        function reset() {
+          snake = [{ x: 3, y: 4 }, { x: 2, y: 4 }, { x: 1, y: 4 }];
+          dir = nextDir = { x: 1, y: 0 };
+          placeFood();
+        }
+        function placeFood() {
+          do { food = { x: Math.random() * COLS | 0, y: Math.random() * ROWS | 0 }; }
+          while (snake.some(s => s.x === food.x && s.y === food.y));
+        }
+        reset();
+        const dpad = field.appendChild(document.createElement("div")); dpad.className = "zdpad";
+        dpad.innerHTML = `<b data-d="0,-1">▲</b><b data-d="-1,0">◀</b><b data-d="1,0">▶</b><b data-d="0,1">▼</b>`;
+        dpad.querySelectorAll("b").forEach(b => b.onpointerdown = e => {
+          e.preventDefault();
+          const [x, y] = b.dataset.d.split(",").map(Number);
+          if (x === -dir.x && y === -dir.y) return; // no girar 180° sobre sí misma
+          nextDir = { x, y };
+        });
+        function draw() {
+          field.querySelectorAll(".zseg,.zfood").forEach(n => n.remove());
+          snake.forEach((s, i) => {
+            const d = field.appendChild(document.createElement("i"));
+            d.className = "zpiece zseg" + (i === 0 ? " zhead" : "");
+            d.style.left = (offX + s.x * CELL) + "px"; d.style.top = (offY + s.y * CELL) + "px";
+            d.style.width = d.style.height = (CELL - 2) + "px";
+          });
+          const f = field.appendChild(document.createElement("i"));
+          f.className = "zpiece zfood";
+          f.style.left = (offX + food.x * CELL) + "px"; f.style.top = (offY + food.y * CELL) + "px";
+          f.style.width = f.style.height = (CELL - 2) + "px";
+        }
+        draw();
+        const tick = setInterval(() => {
+          dir = nextDir;
+          const head = { x: (snake[0].x + dir.x + COLS) % COLS, y: (snake[0].y + dir.y + ROWS) % ROWS };
+          if (snake.some(s => s.x === head.x && s.y === head.y)) { reset(); draw(); return; }
+          snake.unshift(head);
+          if (head.x === food.x && head.y === food.y) { onScore(); placeFood(); } else snake.pop();
+          draw();
+        }, 260);
+        return () => { clearInterval(tick); dpad.remove(); };
       }
     }
   ];

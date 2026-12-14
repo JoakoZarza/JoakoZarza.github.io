@@ -315,7 +315,17 @@ dialog#zgame .zpiece{position:absolute;width:48px;height:48px;cursor:pointer;tou
 dialog#zgame .ztri,dialog#zgame .zlane{top:-48px;animation:zfall linear forwards}
 dialog#zgame .ztri::before{content:"";position:absolute;inset:12px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
 dialog#zgame .zlane::before{content:"";position:absolute;inset:12px;background:inherit;border-radius:6px}
-dialog#zgame .zdot::before{content:"";position:absolute;inset:8px;background:inherit;border-radius:50%}
 @keyframes zfall{to{top:210px}}
+dialog#zgame .zpaddle{background:var(--ink);border-radius:6px}
+dialog#zgame .zball{background:var(--lime);border-radius:50%}
+dialog#zgame .zseg{background:var(--brand);border-radius:4px}
+dialog#zgame .zhead{background:var(--lime)}
+dialog#zgame .zfood{background:var(--pink);border-radius:50%}
+dialog#zgame .zdpad{position:absolute;right:4px;bottom:4px;z-index:4;display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);grid-template-areas:". u ." "l . r" ". d .";gap:3px}
+dialog#zgame .zdpad b{display:grid;place-items:center;background:#0009;color:#fff;border-radius:8px;font-size:14px;font-style:normal;cursor:pointer;touch-action:manipulation;user-select:none}
+dialog#zgame .zdpad b:nth-child(1){grid-area:u}
+dialog#zgame .zdpad b:nth-child(2){grid-area:l}
+dialog#zgame .zdpad b:nth-child(3){grid-area:r}
+dialog#zgame .zdpad b:nth-child(4){grid-area:d}
 dialog#zgame #zfield p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 14px}
 dialog#zgame #zstart{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#0006}

@@ -247,7 +247,8 @@ let cardInView = false;
 new IntersectionObserver(([e]) => cardInView = e.isIntersecting).observe($("yo"));
 
 (function frame(t) {
-  if (cardInView) holo(t || 0);
+  t ||= 0; // el primer llamado no trae timestamp: sin esto spin daba NaN y el anillo quedaba frito para siempre
+  if (cardInView) holo(t);
   const sec = $("obra").getBoundingClientRect();
   if (sec.bottom > 0) {
     const p = -sec.top / (sec.height - innerHeight);
