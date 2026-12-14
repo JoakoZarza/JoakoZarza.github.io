@@ -49,10 +49,11 @@ h1 .acc,h2 .acc{font-size:.86em}
 section.top>h1,.home h1,#contacto h1{font-family:Display,"Arial Narrow",sans-serif}
 
 .marca{width:22px;height:22px;flex:none;fill:var(--ink)}.marca .down{fill:var(--hi)}
-/* barra flotante: el vidrio va en ::before para que el menú del celular pueda quedar fijo abajo */
+/* barra flotante: el vidrio va en un div aparte (.barglass), no en header mismo.
+   backdrop-filter en header lo volvería containing block de sus descendientes position:fixed
+   (el nav), y el menú del celular dejaría de quedar fijo abajo */
 header{position:fixed;top:12px;left:12px;right:12px;margin-inline:auto;width:max-content;max-width:calc(100% - 24px);display:flex;align-items:center;gap:14px;padding:6px 6px 6px 18px;border-radius:40px;white-space:nowrap;z-index:20}
-header::before,nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--surface) 55%,transparent);backdrop-filter:blur(12px) saturate(1.8);-webkit-backdrop-filter:blur(12px) saturate(1.8);box-shadow:inset 1.5px 1px 1px #ff6fae80,inset -1.5px -1px 1px #5fe6ff80,0 12px 34px #0004}
-nav::before{display:none}
+.barglass{position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none}
 .name{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;margin-right:8px}
 nav{display:flex;gap:2px}
 nav a{text-decoration:none;color:var(--mute);font-size:15px;padding:8px 11px;border-radius:30px;transition:background .3s var(--out),color .3s}
@@ -261,13 +262,9 @@ nav .nav-tabs>a svg{display:none}
      tabs y submenú quedan cada uno fijo por su cuenta (no un solo contenedor), así la barra de
      tabs nunca se mueve, pase lo que pase con el submenú. nav sigue generando su caja normal:
      display:contents le borra el landmark de navegación al lector de pantalla en algunos navegadores */
-  /* mismo vidrio líquido que el puntero (.bubble, arriba): casi transparente, blur bajo
-     + saturate/brightness altos para refractar lo de atrás, highlight arriba-izquierda,
-     aberración cromática rosa/cian en el borde. No un efecto nuevo, es la identidad del sitio */
-  nav .nav-sub,nav .nav-tabs{position:fixed;left:10px;right:10px;border-radius:999px;
-    background:radial-gradient(130% 150% at 24% -10%,#ffffff4d 0%,#ffffff00 50%),color-mix(in srgb,var(--surface) 14%,transparent);
-    backdrop-filter:blur(3px) saturate(2.8) brightness(1.25);-webkit-backdrop-filter:blur(3px) saturate(2.8) brightness(1.25);
-    box-shadow:inset 2px 2px 2px #ff4fa0e0,inset -2px -2px 2px #3fd8ffe0,inset 0 0 14px #ffffff40,0 14px 36px #0006}
+  /* .liquid (styles.css + glass.js) les pone el vidrio real: en Chromium refracta con un
+     filtro SVG (feDisplacementMap) igual que el puntero, con aberración cromática de verdad */
+  nav .nav-sub,nav .nav-tabs{position:fixed;left:10px;right:10px;border-radius:999px}
   nav .nav-tabs{bottom:10px;display:flex}
   /* el submenú se ancla arriba de la barra de tabs: --tabsh lo mide common.js */
   nav .nav-sub{bottom:calc(10px + var(--tabsh,64px) + 10px);display:none;flex-wrap:wrap;gap:6px;padding:12px 16px}
