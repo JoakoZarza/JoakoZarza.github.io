@@ -225,6 +225,8 @@ wrap.onpointermove = e => {
   aim = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1];
 };
 wrap.onpointerleave = () => aim = null;
+// en celular no hay "leave": soltar el dedo también libera el aim, para que vuelva a inclinar sola o con el giro del teléfono
+wrap.onpointerup = wrap.onpointercancel = e => { if (e.pointerType !== "mouse") aim = null; };
 function holo(t) {
   if (calm) return;
   const [ax, ay] = aim || tilt || [Math.sin(t / 1700) * .45, Math.cos(t / 2300) * .35];

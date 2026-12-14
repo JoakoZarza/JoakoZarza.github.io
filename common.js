@@ -248,11 +248,65 @@ console.log(
   const pos0 = { up: { ...pos.up }, down: { ...pos.down } };
 })();
 
-// el minijuego que se abre al armar el logo del pie
+// los minijuegos que se abren al armar el logo del pie: uno al azar por vez.
+// cada juego usa sus propias clases (nunca el tag solo) para que su CSS no se mezcle con el de otro.
 (() => {
   const COLORS = ["#6d2cff", "#c8ff3d", "#ff6fae", "#5fe6ff"];
   const rand = (a, b) => a + Math.random() * (b - a);
-  let dialog = null;
+  let dialog = null, lastGame = -1;
+
+  // cada juego recibe (field, onScore) y devuelve una función de limpieza (para parar timers al cerrar o terminar)
+  const GAMES = [
+    {
+      how: "Tocá cada triángulo antes de que llegue abajo.",
+      run(field, onScore) {
+        const spawn = setInterval(() => {
+          const p = field.appendChild(document.createElement("i"));
+          p.className = "zpiece ztri";
+          p.style.left = rand(0, 78) + "%";
+          p.style.background = COLORS[Math.random() * COLORS.length | 0];
+          p.style.animationDuration = rand(1.8, 3.2) + "s";
+          p.onpointerdown = e => { e.preventDefault(); onScore(); p.remove(); };
+          p.addEventListener("animationend", () => p.remove());
+        }, 480);
+        return () => clearInterval(spawn);
+      }
+    },
+    {
+      how: "Tocá el círculo apenas aparece, antes de que se esconda.",
+      run(field, onScore) {
+        let dot = null, hideTimer = null, showTimer = null;
+        function hide() { clearTimeout(hideTimer); dot?.remove(); dot = null; }
+        function show() {
+          dot = field.appendChild(document.createElement("i"));
+          dot.className = "zpiece zdot";
+          dot.style.left = rand(4, 76) + "%";
+          dot.style.top = rand(4, 76) + "%";
+          dot.style.background = COLORS[Math.random() * COLORS.length | 0];
+          dot.onpointerdown = e => { e.preventDefault(); onScore(); hide(); showTimer = setTimeout(show, rand(250, 650)); };
+          hideTimer = setTimeout(() => { hide(); showTimer = setTimeout(show, rand(250, 650)); }, 1000);
+        }
+        showTimer = setTimeout(show, 300);
+        return () => { clearTimeout(hideTimer); clearTimeout(showTimer); hide(); };
+      }
+    },
+    {
+      how: "Tres carriles: tocá el bloque antes de que llegue abajo.",
+      run(field, onScore) {
+        const spawn = setInterval(() => {
+          const lane = Math.random() * 3 | 0;
+          const b = field.appendChild(document.createElement("i"));
+          b.className = "zpiece zlane";
+          b.style.left = (lane * 33.34 + 2) + "%";
+          b.style.background = COLORS[Math.random() * COLORS.length | 0];
+          b.style.animationDuration = rand(1.6, 2.6) + "s";
+          b.onpointerdown = e => { e.preventDefault(); onScore(); b.remove(); };
+          b.addEventListener("animationend", () => b.remove());
+        }, 650);
+        return () => clearInterval(spawn);
+      }
+    }
+  ];
 
   window.zEasterEgg = () => {
     if (dialog) return;
@@ -269,36 +323,33 @@ console.log(
       dialog.showModal();
       return;
     }
+    // no repetir el mismo juego dos veces seguidas
+    let i = Math.random() * GAMES.length | 0;
+    if (GAMES.length > 1 && i === lastGame) i = (i + 1) % GAMES.length;
+    lastGame = i;
+    const game = GAMES[i];
+
     dialog.innerHTML = `<p class="win">Armaste el logo.</p>
-       <p class="how">Tocá cada triángulo antes de que llegue abajo. Tenés 20 segundos.</p>
+       <p class="how">${game.how} Tenés 20 segundos.</p>
        <div id="zfield"><span id="zscore">0</span><span id="ztime">20</span>
          <div id="zstart"><button class="cta">Comenzar</button></div>
        </div>
        <button class="cta" id="zclose">Cerrar</button>`;
     const field = dialog.querySelector("#zfield");
     const scoreEl = dialog.querySelector("#zscore"), timeEl = dialog.querySelector("#ztime");
-    let spawn = null, timer = null;
-    dialog.addEventListener("close", () => { clearInterval(spawn); clearInterval(timer); document.documentElement.classList.add("has-lava"); dialog.remove(); dialog = null; });
+    let stop = null, timer = null, score = 0, left = 20;
+    dialog.addEventListener("close", () => { stop?.(); clearInterval(timer); document.documentElement.classList.add("has-lava"); dialog.remove(); dialog = null; });
     dialog.querySelector("#zclose").onclick = () => dialog.close();
     dialog.showModal();
 
-    function piece() {
-      const p = field.appendChild(document.createElement("i"));
-      p.style.left = rand(0, 82) + "%";
-      p.style.background = COLORS[Math.random() * COLORS.length | 0];
-      p.style.animationDuration = rand(1.8, 3.2) + "s";
-      p.onpointerdown = e => { e.preventDefault(); score++; scoreEl.textContent = score; p.remove(); };
-      p.addEventListener("animationend", () => p.remove());
-    }
-    let score = 0, left = 20;
     function start() {
       dialog.querySelector("#zstart")?.remove();
-      spawn = setInterval(piece, 480);
+      stop = game.run(field, () => { score++; scoreEl.textContent = score; });
       timer = setInterval(() => {
         left--; timeEl.textContent = left;
         if (left <= 0) {
-          clearInterval(spawn); clearInterval(timer);
-          field.querySelectorAll("i").forEach(n => n.remove());
+          stop?.(); clearInterval(timer);
+          field.querySelectorAll(".zpiece").forEach(n => n.remove());
           const best = Math.max(score, Number(localStorage.getItem("zBest") || 0));
           localStorage.setItem("zBest", best);
           field.innerHTML = `<p>Atrapaste ${score}. Tu mejor marca: ${best}.</p>`;

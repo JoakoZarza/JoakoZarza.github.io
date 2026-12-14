@@ -248,7 +248,7 @@ footer a{margin-left:12px}
 @media(max-height:800px) and (min-width:901px){.stage{zoom:.86}}
 @media(max-width:1100px){
   header{gap:8px}
-  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;padding:6px;border-radius:30px;overflow-x:auto;scrollbar-width:none}
+  nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:20;padding:6px;border-radius:30px;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,#0000,#000 18px,#000 calc(100% - 18px),#0000)}
   nav::before{display:block}
   nav a{flex:1 0 auto;padding:10px 13px;border-radius:22px;text-align:center}
   footer{padding-bottom:100px}
@@ -308,11 +308,14 @@ dialog#zgame::backdrop{background:#05010fb0;backdrop-filter:blur(4px)}
 dialog#zgame .win{font-weight:800;margin-bottom:6px}
 dialog#zgame .how{font-size:13px;color:var(--mute);margin-bottom:4px}
 dialog#zgame #zfield{position:relative;height:220px;margin:12px 0;border:2px dashed var(--edge);border-radius:12px;overflow:hidden;font:800 13px Display,sans-serif}
-dialog#zgame #zfield>span{position:absolute;top:8px;z-index:2;background:#0007;color:#fff;padding:2px 8px;border-radius:20px}
+dialog#zgame #zfield>span{position:absolute;top:8px;z-index:2;background:#0007;color:#fff;padding:2px 8px;border-radius:20px;pointer-events:none}
 dialog#zgame #zscore{left:8px}
 dialog#zgame #ztime{right:8px}
-dialog#zgame #zfield i{position:absolute;top:-44px;width:44px;height:44px;cursor:pointer;animation:zfall linear forwards}
-dialog#zgame #zfield i::before{content:"";position:absolute;inset:11px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+dialog#zgame .zpiece{position:absolute;width:48px;height:48px;cursor:pointer;touch-action:manipulation}
+dialog#zgame .ztri,dialog#zgame .zlane{top:-48px;animation:zfall linear forwards}
+dialog#zgame .ztri::before{content:"";position:absolute;inset:12px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+dialog#zgame .zlane::before{content:"";position:absolute;inset:12px;background:inherit;border-radius:6px}
+dialog#zgame .zdot::before{content:"";position:absolute;inset:8px;background:inherit;border-radius:50%}
 @keyframes zfall{to{top:210px}}
 dialog#zgame #zfield p{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 14px}
 dialog#zgame #zstart{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:#0006}
