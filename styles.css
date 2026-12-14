@@ -288,7 +288,9 @@ nav .nav-tabs>a svg{display:none}
   nav .nav-tabs>a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;
     padding:8px 2px 7px;border-radius:999px;text-decoration:none;color:var(--mute)}
   nav .nav-trigger svg,nav .nav-tabs>a svg{display:block;width:18px;height:18px;fill:currentColor}
-  nav .nav-trigger[aria-expanded=true],nav .nav-tabs>a:hover{color:var(--ink);background:#8a6cff33}
+  /* el trigger abierto no se pinta como "activo": ya se nota por la burbuja flotando arriba.
+     si no, en una página como /sobre-mi/ quedan dos tabs coloreadas a la vez (la actual y la abierta) */
+  nav .nav-tabs>a:hover{color:var(--ink);background:#8a6cff33}
   nav .nav-trigger.here{color:var(--hi)}
   nav .nav-tabs>a[aria-current]{color:#fff;background:var(--brand)}
   nav .nav-sub a[aria-current]{background:var(--brand);color:#fff}
