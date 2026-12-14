@@ -251,6 +251,11 @@ footer a{margin-left:12px}
    que nav, para que se vean como una sola fila de pills (display:contents acá rompe el
    cálculo de ancho de header, un bug de Chromium con contents anidado dentro de flex) */
 nav .nav-sub,nav .nav-tabs{display:flex;gap:2px}
+/* llevan class="liquid" para el vidrio real del celular: por encima del breakpoint se anula,
+   si no cada grupo se ve como su propia cajita de vidrio en vez de una fila de pills continua */
+@media(min-width:1101px){
+  nav .nav-sub,nav .nav-tabs{background:none;box-shadow:none;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+}
 nav .nav-trigger{display:none}
 /* el svg sin tamaño propio renderiza a 300x150 por defecto: solo hace falta en mobile */
 nav .nav-tabs>a svg{display:none}
