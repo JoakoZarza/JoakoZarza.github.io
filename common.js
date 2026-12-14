@@ -8,10 +8,19 @@
   };
 
   const here = document.querySelector(`nav a[href="${location.pathname.replace(/index\.html$/, "")}"]`);
-  if (here) {
-    here.setAttribute("aria-current", "page");
-    // en el celular el menú se desliza: la página actual queda a la vista
-    here.parentElement.scrollLeft = here.offsetLeft - (here.parentElement.clientWidth - here.offsetWidth) / 2;
+  if (here) here.setAttribute("aria-current", "page");
+
+  // menú hamburguesa del celular: abre/cierra el panel de secciones
+  const menu = document.getElementById("menu");
+  if (menu) {
+    const nav = document.getElementById("nav-sec");
+    const close = () => { document.body.classList.remove("nav-open"); menu.setAttribute("aria-expanded", "false"); };
+    menu.onclick = () => {
+      const open = document.body.classList.toggle("nav-open");
+      menu.setAttribute("aria-expanded", String(open));
+    };
+    nav.addEventListener("click", e => { if (e.target.tagName === "A") close(); });
+    addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   }
 
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
