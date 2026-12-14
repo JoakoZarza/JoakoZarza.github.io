@@ -291,9 +291,9 @@ nav .nav-tabs>a svg{display:none}
   /* el trigger abierto no se pinta como "activo": ya se nota por la burbuja flotando arriba.
      si no, en una página como /sobre-mi/ quedan dos tabs coloreadas a la vez (la actual y la abierta) */
   nav .nav-tabs>a:hover{color:var(--ink);background:#8a6cff33}
-  /* "acá estás" es un solo estado visual: pastilla violeta llena, sea un link directo
-     (Juegos, Sobre mí) o el grupo que contiene la página actual (Media, Herramientas) */
-  nav .nav-trigger.here,nav .nav-tabs>a[aria-current]{color:#fff;background:var(--brand)}
+  /* "acá estás" es un solo estado visual: ícono y texto en lima, sin fondo, sea un link
+     directo (Juegos, Sobre mí) o el grupo que contiene la página actual (Media, Herramientas) */
+  nav .nav-trigger.here,nav .nav-tabs>a[aria-current]{color:var(--hi);background:none}
   nav .nav-sub a[aria-current]{background:var(--brand);color:#fff}
 }
 @media(max-width:380px){.name span{display:none}}
