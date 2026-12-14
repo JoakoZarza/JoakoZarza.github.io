@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://joakozarza.com.ar/sitemap.xml
