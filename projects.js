@@ -46,6 +46,13 @@ window.PROJECTS = [
     "shots": ["/media/p/hollspizzas-1.webp"]
   },
   {
+    "id": "cleanpremium", "section": "web", "title": "Clean Premium",
+    "problem": "Una empresa de limpieza necesitaba mostrar sus servicios y recibir pedidos de presupuesto, sin depender de las redes.",
+    "did": "Un sitio con los servicios para empresas y para el hogar, y un botón directo para pedir presupuesto.",
+    "result": "Publicada y en uso.",
+    "shots": ["/media/p/cleanpremium-1.webp"]
+  },
+  {
     "id": "echoes", "section": "juegos", "title": "Echoes of Death", "tall": true,
     "problem": "Quería aprender a armar un juego de supervivencia que se ponga más difícil con el tiempo.",
     "did": "Un prototipo para celular en Godot: un mapa sin bordes, enemigos que llegan en grupo y mejoras al subir de nivel.",
